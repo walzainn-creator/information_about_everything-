@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كل يوم معلومة • Design Wail Elzain</title>
+<meta name="description" content="معلومة جديدة كل يوم من كل مجالات المعرفة: الفضاء، العلوم، التاريخ، الحيوانات، وغيرها.">
+<meta name="theme-color" content="#06060c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كل يوم معلومة">
+<meta property="og:title" content="كل يوم معلومة">
+<meta property="og:description" content="معلومة جديدة كل يوم — تصميم وائل الزين">
+<meta property="og:image" content="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+:root{
+  --bg:#06060c; --ink:#f5f4ff; --mute:#a6a3c4; --dim:#6f6c8c;
+  --line:rgba(255,255,255,.09); --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.08);
+  --a1:#8b5cf6; --a2:#22d3ee; --a3:#fbbf24; --rose:#fb7185;
+  --fs:1; --r:26px;
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:'Readex Pro',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;min-height:100%;}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ===== الخلفية ===== */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.bg .b1{width:62vmax;height:62vmax;background:radial-gradient(circle,#6d3cff 0%,transparent 65%);top:-28vmax;right:-20vmax}
+.bg .b2{width:55vmax;height:55vmax;background:radial-gradient(circle,#0891b2 0%,transparent 65%);bottom:-25vmax;left:-22vmax;animation-delay:-8s}
+.bg .b3{width:38vmax;height:38vmax;background:radial-gradient(circle,#b45309 0%,transparent 65%);top:38%;left:30%;opacity:.28;animation-delay:-14s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(4vmax,-3vmax) scale(1.08)}100%{transform:translate(-3vmax,4vmax) scale(.95)}}
+.bg .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+.bg .grain{position:absolute;inset:-50%;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== المقدمة ===== */
+#intro{position:fixed;inset:0;z-index:100;background:#04040a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .7s ease,visibility .7s;overflow:hidden}
+#intro.hide{opacity:0;visibility:hidden}
+.spark-wrap{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.spark-wrap .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(167,139,250,.5);animation:ring 2.4s ease-out infinite;opacity:0}
+.spark-wrap .ring:nth-child(2){animation-delay:.8s}.spark-wrap .ring:nth-child(3){animation-delay:1.6s}
+@keyframes ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.spark{width:96px;height:96px;filter:drop-shadow(0 0 24px rgba(251,191,36,.7)) drop-shadow(0 0 60px rgba(139,92,246,.6));animation:ignite 1.4s cubic-bezier(.2,.9,.2,1.2) both}
+@keyframes ignite{0%{transform:scale(0) rotate(-180deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.intro-title{font-size:34px;font-weight:700;letter-spacing:.5px}
+.intro-title span{background:linear-gradient(90deg,#fde68a,#fff,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:0 2px;opacity:0;filter:blur(12px);transform:translateY(14px);animation:blurIn .7s forwards}
+@keyframes blurIn{to{opacity:1;filter:blur(0);transform:none}}
+.intro-sub{font-size:12px;color:var(--mute);letter-spacing:6px;text-transform:uppercase;opacity:0;animation:fade .8s 1.5s forwards;direction:ltr}
+.intro-sub b{font-weight:600;color:#fff;letter-spacing:4px}
+.intro-dua{font-size:14px;color:#fde68a;opacity:0;animation:fade .8s 2s forwards}
+.intro-skip{position:absolute;bottom:calc(28px + var(--safe-b));font-size:12px;color:var(--dim)}
+@keyframes fade{to{opacity:1}}
+
+/* ===== الهيكل ===== */
+.app{max-width:560px;margin:0 auto;padding:calc(14px + var(--safe-t)) 16px calc(110px + var(--safe-b))}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7c4dff,#1e1b4b 60%,#0e7490);display:grid;place-items:center;box-shadow:0 8px 30px -8px rgba(124,77,255,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.logo svg{width:24px;height:24px}
+.brand h1{font-size:19px;font-weight:700;line-height:1.2}
+.brand small{font-size:11px;color:var(--mute);letter-spacing:.3px}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:7px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill.off{color:#fca5a5;border-color:rgba(252,165,165,.25)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80}
+.pill.off .dot{background:#f87171;box-shadow:0 0 10px #f87171}
+.ibtn{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .15s}
+.ibtn:active{transform:scale(.9)}
+.ibtn svg{width:19px;height:19px}
+
+.view{display:none;animation:viewIn .45s cubic-bezier(.2,.8,.2,1)}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
+.sec-title{display:flex;align-items:center;justify-content:space-between;margin:26px 4px 12px;font-size:15px;font-weight:600}
+.sec-title small{color:var(--dim);font-weight:400;font-size:12px}
+
+/* ===== بطاقة اليوم ===== */
+.dates{display:flex;justify-content:space-between;align-items:flex-end;margin:0 4px 12px}
+.dates .day{font-size:26px;font-weight:700;line-height:1.1}
+.dates .hijri{font-size:12px;color:var(--mute);margin-top:4px}
+.dates .num{font-size:12px;color:var(--mute);text-align:left}
+.dates .num b{display:block;font-size:22px;color:var(--ink);font-weight:600;direction:ltr}
+.hero{position:relative;padding:22px 20px 18px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 20%,var(--a1),var(--a2),var(--a3),transparent 80% 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite;pointer-events:none}
+@keyframes spin{to{--ang:360deg}}
+.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--cat,#8b5cf6) 0%,transparent 70%);opacity:.22;top:-120px;left:-90px;z-index:-1;filter:blur(10px)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 12px 6px 14px;border-radius:999px;background:color-mix(in srgb,var(--cat,#8b5cf6) 18%,transparent);border:1px solid color-mix(in srgb,var(--cat,#8b5cf6) 40%,transparent);color:#fff;white-space:nowrap}
+.hero .label{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.hero .label .tag{font-size:11px;letter-spacing:2px;color:var(--a3);direction:ltr;font-weight:600}
+.fact-text{font-size:calc(clamp(19px,5.2vw,25px) * var(--fs));line-height:1.85;font-weight:500;min-height:120px;text-wrap:pretty}
+.fact-text .w{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(6px);animation:blurIn .5s forwards}
+.actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.act{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 4px 9px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:11.5px;color:var(--mute);transition:transform .15s,background .2s}
+.act:active{transform:scale(.92)}
+.act svg{width:22px;height:22px;color:var(--ink)}
+.act .cnt{font-weight:600;color:var(--ink);font-size:12px;direction:ltr}
+.act.liked{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.4)}
+.act.liked svg{color:var(--rose);fill:var(--rose)}
+.act.wa svg{color:#4ade80}
+.heart-pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.burst{position:fixed;pointer-events:none;z-index:90;font-size:18px;animation:burst .9s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+
+/* ===== شبكة البطاقات ===== */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.tile{padding:15px 14px;border-radius:22px;position:relative;overflow:hidden;min-height:96px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile.w2{grid-column:span 2}.tile.w4{grid-column:span 4}
+.tile .k{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.tile .v{font-size:26px;font-weight:700;direction:ltr;text-align:right;letter-spacing:.5px}
+.tile .v small{font-size:12px;font-weight:400;color:var(--mute)}
+.tile .glow{position:absolute;width:120px;height:120px;border-radius:50%;filter:blur(30px);opacity:.35;bottom:-50px;left:-30px}
+.tile.cta{background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(34,211,238,.18));border-color:rgba(167,139,250,.35)}
+.tile.cta .v{font-size:16px;direction:rtl}
+.switch{width:50px;height:30px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;transition:background .25s;flex-shrink:0}
+.switch::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.5,1);box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.switch.on{background:linear-gradient(90deg,var(--a2),var(--a1))}
+.switch.on::after{transform:translateX(-20px)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* ===== التصفّح ===== */
+.search{display:flex;align-items:center;gap:10px;padding:4px 14px;border-radius:18px;margin-bottom:12px}
+.search svg{width:18px;height:18px;color:var(--mute);flex-shrink:0}
+.search input{flex:1;background:none;border:0;outline:0;padding:12px 0;font-size:15px}
+.search input::placeholder{color:var(--dim)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;margin:0 -16px;padding-inline:16px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex-shrink:0;font-size:13px;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--mute);transition:all .2s}
+.chips button.on{color:#fff;background:color-mix(in srgb,var(--cat,#8b5cf6) 30%,transparent);border-color:color-mix(in srgb,var(--cat,#8b5cf6) 60%,transparent)}
+.chips button i{font-style:normal;opacity:.6;font-size:11px;margin-inline-start:4px}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{padding:16px 16px 12px;border-radius:22px;cursor:pointer;transition:transform .15s;animation:viewIn .4s both}
+.card:active{transform:scale(.98)}
+.card .t{font-size:calc(15.5px * var(--fs));line-height:1.8;margin:10px 0 8px}
+.card .meta{display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:12px}
+.card .mini{display:flex;gap:4px}
+.card .mini button{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--mute)}
+.card .mini button svg{width:18px;height:18px}
+.card .mini button.liked svg{color:var(--rose);fill:var(--rose)}
+.empty{text-align:center;color:var(--mute);padding:50px 20px;line-height:1.9}
+.empty .big{font-size:44px;margin-bottom:8px}
+.count-note{font-size:12px;color:var(--dim);margin:0 4px 10px}
+
+/* ===== المزيد ===== */
+.panel{padding:18px;border-radius:24px;margin-bottom:12px}
+.panel h3{font-size:15px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.panel p{font-size:13px;color:var(--mute);line-height:1.9}
+.panel .row+.row{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sel{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;padding:8px 12px;outline:0}
+.sel option{background:#15142a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:16px;font-weight:600;font-size:14px;background:linear-gradient(135deg,var(--a1),#6d28d9);box-shadow:0 10px 30px -10px rgba(139,92,246,.8);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(255,255,255,.07);box-shadow:none;border:1px solid var(--line)}
+.btn svg{width:18px;height:18px}
+.fs-ctl{display:flex;align-items:center;gap:8px}
+.fs-ctl button{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-weight:700}
+.note{font-size:12px;color:var(--dim);line-height:1.8;margin-top:10px}
+
+/* صندوق التواصل */
+.contact{padding:16px;border-radius:22px;margin-top:14px;display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(139,92,246,.10));border:1px solid rgba(251,191,36,.25)}
+.contact .ic{width:46px;height:46px;flex-shrink:0;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#f59e0b,#b45309);box-shadow:0 8px 24px -8px rgba(245,158,11,.8)}
+.contact .ic svg{width:22px;height:22px;color:#fff}
+.contact .tx{flex:1;min-width:0}
+.contact .tx b{font-size:13.5px;display:block;margin-bottom:2px}
+.contact .tx span{font-size:11.5px;color:var(--mute);line-height:1.7;display:block}
+.contact .tx a{font-size:12px;color:#fde68a;direction:ltr;display:block;text-align:right;margin-top:4px;word-break:break-all}
+.contact .cp{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);flex-shrink:0}
+.contact .cp svg{width:17px;height:17px}
+
+/* التوقيع */
+.sign{text-align:center;margin:30px 0 10px;padding:22px 16px;border-radius:24px;position:relative;overflow:hidden}
+.sign .d1{font-size:11px;letter-spacing:5px;color:var(--mute);direction:ltr;text-transform:uppercase}
+.sign .d2{font-size:22px;font-weight:700;direction:ltr;margin:4px 0 10px;background:linear-gradient(90deg,#fde68a,#fff 40%,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:1px}
+.sign .d3{font-size:14px;color:#fde68a;line-height:1.9}
+.sign .d4{font-size:11px;color:var(--dim);margin-top:8px}
+
+/* ===== الشريط السفلي ===== */
+.dock{position:fixed;bottom:calc(14px + var(--safe-b));left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:7px;border-radius:26px;background:rgba(18,17,34,.72);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);box-shadow:0 20px 50px -12px rgba(0,0,0,.8)}
+.dock button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:72px;padding:9px 0 7px;border-radius:19px;font-size:10.5px;color:var(--dim);transition:color .25s}
+.dock button svg{width:22px;height:22px;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.dock button.on{color:#fff;background:linear-gradient(160deg,rgba(139,92,246,.45),rgba(34,211,238,.18));box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.dock button.on svg{transform:translateY(-1px) scale(1.08)}
+.dock .badge{position:absolute;top:5px;right:20px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--rose);color:#fff;font-size:9.5px;display:none;align-items:center;justify-content:center;direction:ltr}
+
+/* ===== النافذة المنبثقة ===== */
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:70;opacity:0;visibility:hidden;transition:.3s}
+.sheet-bg.on{opacity:1;visibility:visible}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:560px;z-index:71;padding:12px 18px calc(22px + var(--safe-b));border-radius:30px 30px 0 0;background:linear-gradient(180deg,#17152d,#0c0b19);border:1px solid rgba(255,255,255,.1);border-bottom:0;transition:transform .45s cubic-bezier(.2,.9,.2,1),visibility .45s;max-height:88vh;overflow:auto;visibility:hidden}
+.sheet.on{transform:translate(-50%,0);visibility:visible}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:0 auto 16px}
+.sheet .fact-text{min-height:0;margin:14px 0 4px}
+
+/* ===== التنبيه ===== */
+.toast{position:fixed;top:calc(16px + var(--safe-t));left:50%;transform:translate(-50%,-150%);z-index:95;padding:12px 18px;border-radius:16px;background:rgba(24,22,44,.92);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font-size:13.5px;transition:transform .4s cubic-bezier(.2,1.3,.4,1);max-width:90vw;text-align:center;box-shadow:0 14px 40px -10px #000}
+.toast.on{transform:translate(-50%,0)}
+
+.ibtn{position:relative}
+.ibtn .pdot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 0 rgba(251,113,133,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(251,113,133,.7)}70%{box-shadow:0 0 0 9px rgba(251,113,133,0)}100%{box-shadow:0 0 0 0 rgba(251,113,133,0)}}
+.ibtn.hl{background:linear-gradient(135deg,var(--a1),#6d28d9);border-color:transparent;box-shadow:0 8px 24px -8px rgba(139,92,246,.9)}
+.ibtn.on{color:#fde68a}
+.pill.off{display:inline-flex}.pill{display:none}
+.onb{padding:16px;border-radius:24px;margin-bottom:14px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(34,211,238,.10));border:1px solid rgba(167,139,250,.35);animation:viewIn .5s both}
+.onb-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.onb-h b{font-size:15px}
+.onb-h button{width:30px;height:30px;border-radius:10px;color:var(--mute);font-size:18px}
+.step{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line);text-align:right;transition:transform .15s}
+.step+.step{margin-top:8px}
+.step:active{transform:scale(.97)}
+.step .n{width:34px;height:34px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.1)}
+.step div{flex:1;min-width:0}.step b{display:block;font-size:14px}.step small{font-size:11.5px;color:var(--mute)}
+.step .go{font-size:13px;font-weight:600;padding:8px 14px;border-radius:12px;background:linear-gradient(135deg,var(--a1),#6d28d9);white-space:nowrap}
+.step.next .go{animation:pulseBtn 1.8s infinite}
+@keyframes pulseBtn{0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,.7)}50%{box-shadow:0 0 0 8px rgba(139,92,246,0)}}
+.step.done .n{background:#16a34a}.step.done .go{background:rgba(74,222,128,.15);color:#86efac}
+.step.wait{opacity:.55}
+.gsteps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.gstep{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;line-height:1.7}
+.gstep .n{width:28px;height:28px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px;background:linear-gradient(135deg,var(--a1),#6d28d9)}
+.gstep .ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#fff;color:#0a84ff;vertical-align:middle;margin:0 4px}
+.gstep .ico svg{width:18px;height:18px}
+.gtitle{font-size:18px;font-weight:700;margin-bottom:4px}
+.gsub{font-size:13px;color:var(--mute);line-height:1.8}
+.arrow-down{position:fixed;bottom:calc(6px + var(--safe-b));left:50%;transform:translateX(-50%);z-index:80;font-size:40px;display:none;animation:bounce 1s infinite;filter:drop-shadow(0 0 12px rgba(251,191,36,.8))}
+.arrow-down.on{display:block}
+@keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (min-width:600px){.bento{gap:12px}}
+</style>
+</head>
+<body>
+
+<!-- ===== المقدمة ===== -->
+<div id="intro" onclick="hideIntro()">
+  <div class="spark-wrap">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+    <svg class="spark" viewBox="0 0 100 100"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7d6"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path fill="url(#sg)" d="M50 2 C54 34 66 46 98 50 C66 54 54 66 50 98 C46 66 34 54 2 50 C34 46 46 34 50 2Z"/></svg>
+  </div>
+  <div class="intro-title" id="introTitle"></div>
+  <div class="intro-sub">Design · <b>Wail Elzain</b></div>
+  <div class="intro-dua">ادعوا لي 🤍 تمنياتي لكم بالتوفيق</div>
+  <div class="intro-skip">اضغط للمتابعة</div>
+</div>
+
+<div class="bg"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="grid"></div><div class="grain"></div></div>
+
+<div class="app">
+  <header class="top">
+    <div class="logo"><svg viewBox="0 0 100 100"><path fill="#fde68a" d="M50 8 C53 36 64 47 92 50 C64 53 53 64 50 92 C47 64 36 53 8 50 C36 47 47 36 50 8Z"/></svg></div>
+    <div class="brand"><h1>كل يوم معلومة</h1><small>معرفة جديدة تصلك يومياً</small></div>
+    <div class="sp"></div>
+    <span class="pill" id="netPill"><span class="dot"></span><span id="netTxt">متصل</span></span>
+    <button class="ibtn" id="bellTop" title="الإشعارات" onclick="bellTap()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="pdot" id="bellDot"></span></button>
+    <button class="ibtn hl" id="installTop" title="تثبيت التطبيق" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></button>
+  </header>
+
+  <!-- ===== اليوم ===== -->
+  <section class="view active" id="v-today">
+    <div class="onb" id="onb" style="display:none">
+      <div class="onb-h"><b>✨ ابدأ في خطوتين فقط</b><button onclick="dismissOnb()" aria-label="إخفاء">×</button></div>
+      <button class="step" id="stInstall" onclick="installApp()"><span class="n">1</span><div><b>ثبّت التطبيق على هاتفك</b><small>مجاناً — يظهر بأيقونته ويعمل بدون إنترنت</small></div><span class="go">تثبيت</span></button>
+      <button class="step" id="stNotif" onclick="enableNotif()"><span class="n">2</span><div><b>فعّل إشعار معلومة اليوم</b><small id="stNotifSub">ضغطة واحدة ثم «سماح»</small></div><span class="go">تفعيل</span></button>
+    </div>
+    <div class="dates">
+      <div><div class="day" id="dDay"></div><div class="hijri" id="dHijri"></div></div>
+      <div class="num">المعلومة رقم<b id="dNum"></b></div>
+    </div>
+
+    <article class="hero glass" id="hero">
+      <div class="label"><span class="chip" id="hCat"></span><span class="tag">TODAY'S FACT</span></div>
+      <p class="fact-text" id="hText"></p>
+      <div class="actions">
+        <button class="act" id="hLike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4 7.1 4c2.1 0 3.6 1.1 4.9 2.8C13.3 5.1 14.8 4 16.9 4c4 0 6.2 4.2 4.7 7.7C19.5 16.4 12 21 12 21z"/></svg><span class="cnt" id="hLikeN">—</span></button>
+        <button class="act wa" id="hWa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.8c.3 2.6 2.6 5 5.2 5.4l1-1.2 1.8.9c-.2 1-1.1 1.7-2.1 1.6-3.6-.3-6.9-3.6-7.2-7.2-.1-1 .6-1.9 1.6-2.1l.9 1.8z" fill="currentColor" stroke="none"/></svg>واتساب</button>
+        <button class="act" id="hCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg>نسخ</button>
+        <button class="act" id="hImg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>صورة</button>
+        <button class="act" id="hShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>مشاركة</button>
+      </div>
+    </article>
+
+    <div class="bento">
+      <div class="tile glass w2"><div class="glow" style="background:#8b5cf6"></div><div class="k">👥 الزوار</div><div class="v" id="sVisitors">—</div></div>
+      <div class="tile glass w2"><div class="glow" style="background:#22d3ee"></div><div class="k">👁️ الزيارات</div><div class="v" id="sVisits">—</div></div>
+      <button class="tile glass w2 cta" onclick="randomFact()"><div class="k" style="color:#e9e5ff">🎲 فاجئني</div><div class="v">معلومة عشوائية ←</div></button>
+      <div class="tile glass w2"><div class="glow" style="background:#fbbf24"></div><div class="k">🔥 أيامك المتتالية</div><div class="v" id="sStreak">1 <small>يوم</small></div></div>
+      <div class="tile glass w4">
+        <div class="row">
+          <div><div class="k">🔔 إشعار المعلومة اليومية</div><div style="font-size:13px;margin-top:6px" id="notifState">متوقف</div></div>
+          <button class="switch" id="notifSwitch" aria-label="تشغيل الإشعارات"></button>
+        </div>
+      </div>
+      <div class="tile glass w2"><div class="glow" style="background:#fb7185"></div><div class="k">📤 المشاركات</div><div class="v" id="sShares">—</div></div>
+      <div class="tile glass w2"><div class="glow" style="background:#4ade80"></div><div class="k">📚 في المكتبة</div><div class="v" id="sTotal">—</div></div>
+    </div>
+
+    <div class="contact">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></div>
+      <div class="tx"><b>هل تحتاج تصميماً خاصاً؟</b><span>إعلانات • منيو • تطبيقات • تصاميم بالذكاء الاصطناعي</span><a id="mailLink" href="#"></a></div>
+      <button class="cp" onclick="copyEmail()" title="نسخ الإيميل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg></button>
+    </div>
+
+    <div class="sign glass">
+      <div class="d1">Design by</div>
+      <div class="d2">Wail Elzain</div>
+      <div class="d3">ادعوا لي 🤲<br>تمنياتي لكم بالتوفيق</div>
+    </div>
+  </section>
+
+  <!-- ===== التصفّح ===== -->
+  <section class="view" id="v-browse">
+    <div class="search glass">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ابحث في المعلومات… مثلاً: القمر، النحل، عُمان" autocomplete="off">
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="count-note" id="countNote"></div>
+    <div class="list" id="list"></div>
+    <div id="sentinel" style="height:40px"></div>
+  </section>
+
+  <!-- ===== المفضلة ===== -->
+  <section class="view" id="v-fav">
+    <div class="sec-title" style="margin-top:4px">❤️ معلوماتي المفضلة <small id="favCount"></small></div>
+    <div class="list" id="favList"></div>
+  </section>
+
+  <!-- ===== المزيد ===== -->
+  <section class="view" id="v-more">
+    <div class="panel glass">
+      <h3>🔔 الإشعارات</h3>
+      <div class="row"><span style="font-size:14px">إشعار معلومة اليوم</span><button class="switch" id="notifSwitch2"></button></div>
+      <div class="row"><span style="font-size:14px">وقت الإشعار المفضّل</span>
+        <select class="sel" id="hourSel"></select></div>
+      <div class="row"><span style="font-size:14px">تجربة الإشعار الآن</span><button class="btn ghost" onclick="testNotif()" style="padding:9px 14px">جرّب</button></div>
+      <p class="note" id="notifNote"></p>
+    </div>
+
+    <div class="panel glass">
+      <h3>🔤 حجم الخط</h3>
+      <div class="row"><span style="font-size:14px" id="fsLbl">100%</span>
+        <div class="fs-ctl"><button onclick="setFs(-0.1)">A-</button><button onclick="setFs(0.1)">A+</button></div></div>
+    </div>
+
+    <div class="panel glass" id="installPanel">
+      <h3>📲 تثبيت التطبيق على الهاتف</h3>
+      <p id="installTxt">ثبّت التطبيق ليظهر بأيقونته بين تطبيقات هاتفك ويعمل بدون إنترنت.</p>
+      <div style="margin-top:12px"><button class="btn" id="installBtn" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>تثبيت الآن</button></div>
+    </div>
+
+    <div class="panel glass">
+      <h3>📊 إحصائيات</h3>
+      <div class="row"><span style="font-size:14px">عدد الزوار</span><b id="mVisitors" style="direction:ltr">—</b></div>
+      <div class="row"><span style="font-size:14px">عدد الزيارات</span><b id="mVisits" style="direction:ltr">—</b></div>
+      <div class="row"><span style="font-size:14px">مرات المشاركة</span><b id="mShares" style="direction:ltr">—</b></div>
+      <div class="row"><span style="font-size:14px">عدد المعلومات في التطبيق</span><b id="mTotal" style="direction:ltr">—</b></div>
+    </div>
+
+    <div class="panel glass">
+      <h3>📤 شارك التطبيق</h3>
+      <p>ادعُ أصدقاءك ليتعلموا معلومة جديدة كل يوم.</p>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button class="btn" onclick="shareApp()">مشاركة التطبيق</button>
+        <button class="btn ghost" onclick="copyText(appUrl(),'تم نسخ رابط التطبيق ✓')">نسخ الرابط</button>
+      </div>
+    </div>
+
+    <div class="contact" style="margin-top:0">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></div>
+      <div class="tx"><b>للتواصل وطلب التصاميم</b><span>تصميم إعلانات ومنيو وتطبيقات وكل ما يخص الذكاء الاصطناعي</span><a id="mailLink2" href="#"></a></div>
+      <button class="cp" onclick="copyEmail()" title="نسخ الإيميل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg></button>
+    </div>
+
+    <div class="sign glass">
+      <div class="d1">Design by</div>
+      <div class="d2">Wail Elzain</div>
+      <div class="d3">ادعوا لي 🤲<br>تمنياتي لكم بالتوفيق</div>
+      <div class="d4">كل يوم معلومة • الإصدار 1.1</div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== الشريط السفلي ===== -->
+<nav class="dock">
+  <button data-tab="today" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/><path d="M19 17.5v4M17 19.5h4"/></svg>اليوم</button>
+  <button data-tab="browse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>تصفّح</button>
+  <button data-tab="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4 7.1 4c2.1 0 3.6 1.1 4.9 2.8C13.3 5.1 14.8 4 16.9 4c4 0 6.2 4.2 4.7 7.7C19.5 16.4 12 21 12 21z"/></svg>المفضلة<span class="badge" id="favBadge"></span></button>
+  <button data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>المزيد</button>
+</nav>
+
+<!-- ===== نافذة المعلومة ===== -->
+<div class="sheet-bg" id="sheetBg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div class="row"><span class="chip" id="sCat"></span><span style="font-size:12px;color:var(--dim);direction:ltr" id="sNum"></span></div>
+  <p class="fact-text" id="sText"></p>
+  <div class="actions">
+    <button class="act" id="sLike"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4 7.1 4c2.1 0 3.6 1.1 4.9 2.8C13.3 5.1 14.8 4 16.9 4c4 0 6.2 4.2 4.7 7.7C19.5 16.4 12 21 12 21z"/></svg><span class="cnt" id="sLikeN">—</span></button>
+    <button class="act wa" id="sWa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.8c.3 2.6 2.6 5 5.2 5.4l1-1.2 1.8.9c-.2 1-1.1 1.7-2.1 1.6-3.6-.3-6.9-3.6-7.2-7.2-.1-1 .6-1.9 1.6-2.1l.9 1.8z" fill="currentColor" stroke="none"/></svg>واتساب</button>
+    <button class="act" id="sCopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg>نسخ</button>
+    <button class="act" id="sImg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>صورة</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn ghost" style="flex:1" onclick="randomFact()">🎲 معلومة أخرى</button>
+    <button class="btn ghost" style="flex:1" onclick="closeSheet()">إغلاق</button>
+  </div>
+</div>
+
+<div class="sheet-bg" id="guideBg" onclick="closeGuide()"></div>
+<div class="sheet" id="guide"><div class="grab"></div><div id="guideBody"></div>
+  <button class="btn ghost" style="width:100%;margin-top:6px" onclick="closeGuide()">فهمت</button></div>
+<div class="arrow-down" id="arrowDown">⬇️</div>
+<div class="toast" id="toast"></div>
+
+<script src="facts.js"></script>
+<script>
+"use strict";
+/* ===================== الإعدادات ===================== */
+const EMAIL = "WAIL_BUSINESS_LTD@proton.me";
+const NS = "wail-elzain-daily-fact";              // اسم عدّاد الزوار والإعجابات
+const API = "https://abacus.jasoncameron.dev";     // خدمة عدّاد مجانية
+
+const $ = (s) => document.querySelector(s);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("df_" + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("df_" + k, JSON.stringify(v)); } catch (e) {} }
+};
+const fmt = (n) => (n == null ? "—" : Number(n).toLocaleString("en-US"));
+const appUrl = () => location.origin + location.pathname.replace(/index\.html$/, "");
+const catOf = (id) => CATS[FACTS[id][0]] || { n: "معلومة", e: "💡", c: "#8b5cf6" };
+
+/* ===================== المقدمة ===================== */
+(function intro() {
+  const t = "كل يوم معلومة", box = $("#introTitle");
+  t.split(" ").forEach((w, i) => {
+    const s = document.createElement("span"); s.textContent = w; s.style.animationDelay = (0.55 + i * 0.22) + "s";
+    box.appendChild(s); if (i < 2) box.appendChild(document.createTextNode(" "));
+  });
+  let seen = false; try { seen = sessionStorage.getItem("df_intro") === "1"; } catch (e) {}
+  if (seen) { $("#intro").remove(); return; }
+  try { sessionStorage.setItem("df_intro", "1"); } catch (e) {}
+  setTimeout(hideIntro, 3400);
+})();
+function hideIntro() { const el = $("#intro"); if (!el) return; el.classList.add("hide"); setTimeout(() => el.remove(), 800); }
+
+/* ===================== أدوات ===================== */
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2300); }
+async function copyText(txt, okMsg) {
+  try { await navigator.clipboard.writeText(txt); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (x) {} ta.remove();
+  }
+  toast(okMsg || "تم النسخ ✓");
+}
+function norm(s) {
+  return s.replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
+}
+function countUp(el, to) {
+  if (to == null) { el.textContent = "—"; return; }
+  const from = Number(String(el.dataset.v || 0)), start = performance.now(), dur = 900;
+  el.dataset.v = to;
+  const step = (t) => { const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ===================== العدّادات (زوار، إعجاب، مشاركة) ===================== */
+const counts = store.get("counts", {});
+function setCount(k, v) { counts[k] = v; store.set("counts", counts); }
+async function apiHit(k) { const r = await fetch(`${API}/hit/${NS}/${k}`, { cache: "no-store" }); if (!r.ok) throw new Error(r.status); return (await r.json()).value; }
+async function apiGet(k) { const r = await fetch(`${API}/get/${NS}/${k}`, { cache: "no-store" }); if (r.status === 404) return 0; if (!r.ok) throw new Error(r.status); return (await r.json()).value; }
+function queueHit(k) { const q = store.get("queue", []); q.push(k); store.set("queue", q); counts[k] = (counts[k] || 0) + 1; store.set("counts", counts); flushQueue(); }
+let flushing = false;
+async function flushQueue() {
+  if (flushing || !navigator.onLine) return; flushing = true;
+  let q = store.get("queue", []);
+  while (q.length) {
+    try { const v = await apiHit(q[0]); setCount(q[0], v); q.shift(); store.set("queue", q); }
+    catch (e) { break; }
+  }
+  flushing = false; renderStats();
+}
+async function refreshCount(k) { if (!navigator.onLine) return counts[k]; try { const v = await apiGet(k); if (v >= (counts[k] || 0) || !store.get("queue", []).includes(k)) setCount(k, v); } catch (e) {} return counts[k]; }
+function renderStats() {
+  countUp($("#sVisitors"), counts.visitors); countUp($("#sVisits"), counts.visits); countUp($("#sShares"), counts.shares);
+  $("#mVisitors").textContent = fmt(counts.visitors); $("#mVisits").textContent = fmt(counts.visits); $("#mShares").textContent = fmt(counts.shares);
+}
+async function trackVisit() {
+  if (!store.get("visitor", false)) { store.set("visitor", true); queueHit("visitors"); }
+  let counted = false; try { counted = sessionStorage.getItem("df_counted") === "1"; } catch (e) {}
+  if (!counted) { try { sessionStorage.setItem("df_counted", "1"); } catch (e) {} queueHit("visits"); }
+  renderStats();
+  await flushQueue();
+  await Promise.all(["visitors", "visits", "shares"].map(refreshCount));
+  renderStats();
+}
+
+/* ===================== الإعجاب والمفضلة ===================== */
+const likes = () => store.get("likes", []);
+const isLiked = (id) => likes().includes(id);
+function toggleLike(id, btn) {
+  let l = likes(); const ever = store.get("ever", []);
+  if (l.includes(id)) { l = l.filter((x) => x !== id); toast("أُزيلت من المفضلة"); }
+  else {
+    l.unshift(id);
+    if (!ever.includes(id)) { ever.push(id); store.set("ever", ever); queueHit("like-" + id); }
+    if (btn) burst(btn); toast("أُضيفت إلى المفضلة ❤️");
+  }
+  store.set("likes", l);
+  syncLikeUI(id); renderFavBadge();
+  if (curTab === "fav") renderFav();
+}
+function syncLikeUI(id) {
+  const on = isLiked(id), n = counts["like-" + id];
+  if (id === todayId) { $("#hLike").classList.toggle("liked", on); $("#hLikeN").textContent = n == null ? (on ? "1" : "0") : fmt(n); }
+  if (id === sheetId) { $("#sLike").classList.toggle("liked", on); $("#sLikeN").textContent = n == null ? (on ? "1" : "0") : fmt(n); }
+  document.querySelectorAll(`[data-like="${id}"]`).forEach((b) => b.classList.toggle("liked", on));
+}
+function burst(btn) {
+  const svg = btn.querySelector("svg"); svg.classList.remove("heart-pop"); void svg.offsetWidth; svg.classList.add("heart-pop");
+  const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  ["❤️", "💖", "✨", "💜", "⭐", "💗"].forEach((e, i) => {
+    const s = document.createElement("span"); s.className = "burst"; s.textContent = e;
+    const a = (i / 6) * Math.PI * 2; s.style.left = cx - 9 + "px"; s.style.top = cy - 9 + "px";
+    s.style.setProperty("--x", Math.cos(a) * 60 + "px"); s.style.setProperty("--y", Math.sin(a) * 60 - 20 + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 950);
+  });
+}
+function renderFavBadge() { const n = likes().length, b = $("#favBadge"); b.textContent = n; b.style.display = n ? "flex" : "none"; }
+
+/* ===================== المشاركة ===================== */
+function shareText(id) {
+  const c = catOf(id);
+  return `💡 هل تعلم؟ (${c.e} ${c.n})\n\n${FACTS[id][1]}\n\n📲 تطبيق «كل يوم معلومة» — معلومة جديدة كل يوم:\n${appUrl()}?f=${id}`;
+}
+function countShare() { queueHit("shares"); }
+function shareWa(id) { countShare(); window.open("https://wa.me/?text=" + encodeURIComponent(shareText(id)), "_blank"); }
+function copyFact(id) { copyText(shareText(id), "تم نسخ المعلومة ✓"); countShare(); }
+async function shareNative(id) {
+  if (navigator.share) { try { await navigator.share({ title: "كل يوم معلومة", text: shareText(id) }); countShare(); } catch (e) {} }
+  else copyFact(id);
+}
+async function shareApp() {
+  const t = "📲 تطبيق «كل يوم معلومة» — معلومة جديدة ومفيدة كل يوم في الفضاء والعلوم والتاريخ وغيرها.\n" + appUrl();
+  if (navigator.share) { try { await navigator.share({ title: "كل يوم معلومة", text: t }); countShare(); } catch (e) {} }
+  else { copyText(t, "تم نسخ رابط التطبيق ✓"); countShare(); }
+}
+function copyEmail() { copyText(EMAIL, "تم نسخ الإيميل ✓"); }
+
+/* ===== المشاركة كصورة ===== */
+function wrapLines(ctx, text, maxW) {
+  const words = text.split(" "), lines = []; let line = "";
+  for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+}
+async function shareImage(id) {
+  toast("جارٍ تجهيز الصورة…");
+  try { await document.fonts.ready; } catch (e) {}
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d"), c = catOf(id), font = "'Readex Pro', Tahoma, sans-serif";
+  x.fillStyle = "#07060f"; x.fillRect(0, 0, W, H);
+  const blob = (bx, by, r, col, a) => { const g = x.createRadialGradient(bx, by, 0, bx, by, r); g.addColorStop(0, col); g.addColorStop(1, "transparent"); x.globalAlpha = a; x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1; };
+  blob(W * .85, 120, 700, "#6d3cff", .75); blob(120, H - 100, 650, "#0891b2", .6); blob(W * .5, H * .45, 420, c.c, .25);
+  x.strokeStyle = "rgba(255,255,255,.05)"; x.lineWidth = 1;
+  for (let i = 0; i < W; i += 54) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); }
+  for (let i = 0; i < H; i += 54) { x.beginPath(); x.moveTo(0, i); x.lineTo(W, i); x.stroke(); }
+  // البطاقة
+  const cx = 70, cy = 230, cw = W - 140, ch = H - 420;
+  x.fillStyle = "rgba(255,255,255,.06)"; x.strokeStyle = "rgba(255,255,255,.14)"; x.lineWidth = 2;
+  x.beginPath(); x.roundRect(cx, cy, cw, ch, 56); x.fill(); x.stroke();
+  const gr = x.createLinearGradient(cx, cy, cx + cw, cy + ch); gr.addColorStop(0, "#8b5cf6"); gr.addColorStop(.5, "#22d3ee"); gr.addColorStop(1, "#fbbf24");
+  x.strokeStyle = gr; x.lineWidth = 4; x.beginPath(); x.roundRect(cx, cy, cw, ch, 56); x.stroke();
+  x.direction = "rtl"; x.textAlign = "right";
+  // العنوان
+  x.fillStyle = "#fff"; x.font = `700 64px ${font}`; x.fillText("هل تعلم؟", W - 80, 150);
+  x.fillStyle = "#fde68a"; x.font = `500 32px ${font}`; x.fillText(c.e + "  " + c.n, W - 80, 200);
+  // النص
+  let size = 62, lines; x.fillStyle = "#f5f4ff";
+  do { x.font = `500 ${size}px ${font}`; lines = wrapLines(x, FACTS[id][1], cw - 120); size -= 2; } while (lines.length * size * 1.75 > ch - 140 && size > 30);
+  size += 2; const lh = size * 1.75, startY = cy + (ch - lines.length * lh) / 2 + size * 0.9;
+  lines.forEach((l, i) => x.fillText(l, cx + cw - 60, startY + i * lh));
+  // التذييل
+  x.textAlign = "center"; x.direction = "rtl";
+  x.fillStyle = "#fff"; x.font = `700 40px ${font}`; x.fillText("✦ كل يوم معلومة", W / 2, H - 120);
+  x.direction = "ltr"; x.fillStyle = "rgba(255,255,255,.55)"; x.font = `400 26px ${font}`; x.fillText("Design · Wail Elzain", W / 2, H - 70);
+  const blobOut = await new Promise((r) => cv.toBlob(r, "image/png"));
+  const file = new File([blobOut], `fact-${id}.png`, { type: "image/png" });
+  countShare();
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], text: "💡 " + appUrl() + "?f=" + id }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blobOut); a.download = file.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("تم حفظ الصورة ✓");
+}
+
+/* ===================== معلومة اليوم ===================== */
+let todayId = -1, todayKey = "";
+function renderToday() {
+  const now = new Date(); todayKey = dateKey(now);
+  const n = dayNumber(now); todayId = factIdForDay(n);
+  const c = catOf(todayId);
+  $("#dDay").textContent = now.toLocaleDateString("ar-u-nu-latn", { weekday: "long", day: "numeric", month: "long" });
+  try { $("#dHijri").textContent = now.toLocaleDateString("ar-SA-u-ca-islamic-umalqura-nu-latn", { day: "numeric", month: "long", year: "numeric" }) + " • " + now.getFullYear(); }
+  catch (e) { $("#dHijri").textContent = now.getFullYear(); }
+  $("#dNum").textContent = "#" + (n + 1);
+  $("#hero").style.setProperty("--cat", c.c);
+  $("#hCat").style.setProperty("--cat", c.c); $("#hCat").textContent = c.e + " " + c.n;
+  const p = $("#hText"); p.innerHTML = "";
+  FACTS[todayId][1].split(" ").forEach((w, i) => { const s = document.createElement("span"); s.className = "w"; s.textContent = w; s.style.animationDelay = Math.min(i * 0.035, 1.2) + "s"; p.appendChild(s); p.appendChild(document.createTextNode(" ")); });
+  syncLikeUI(todayId);
+  refreshCount("like-" + todayId).then(() => syncLikeUI(todayId));
+  $("#sTotal").textContent = fmt(FACTS.length); $("#mTotal").textContent = fmt(FACTS.length);
+  // الأيام المتتالية
+  const st = store.get("streak", { last: "", n: 0 });
+  if (st.last !== todayKey) {
+    const y = new Date(now); y.setDate(y.getDate() - 1);
+    st.n = st.last === dateKey(y) ? st.n + 1 : 1; st.last = todayKey; store.set("streak", st);
+  }
+  $("#sStreak").innerHTML = st.n + " <small>" + (st.n === 1 ? "يوم" : st.n === 2 ? "يومان" : st.n <= 10 ? "أيام" : "يوماً") + "</small>";
+  tellSW({ type: "seen" });
+}
+$("#hLike").onclick = (e) => toggleLike(todayId, e.currentTarget);
+$("#hWa").onclick = () => shareWa(todayId);
+$("#hCopy").onclick = () => copyFact(todayId);
+$("#hImg").onclick = () => shareImage(todayId);
+$("#hShare").onclick = () => shareNative(todayId);
+
+/* ===================== النافذة ===================== */
+let sheetId = -1;
+function openSheet(id) {
+  sheetId = id; const c = catOf(id);
+  $("#sCat").style.setProperty("--cat", c.c); $("#sCat").textContent = c.e + " " + c.n;
+  $("#sNum").textContent = "#" + (id + 1) + " / " + FACTS.length;
+  $("#sText").textContent = FACTS[id][1];
+  syncLikeUI(id); refreshCount("like-" + id).then(() => syncLikeUI(id));
+  $("#sheetBg").classList.add("on"); $("#sheet").classList.add("on");
+}
+function closeSheet() { $("#sheetBg").classList.remove("on"); $("#sheet").classList.remove("on"); sheetId = -1; }
+$("#sLike").onclick = (e) => toggleLike(sheetId, e.currentTarget);
+$("#sWa").onclick = () => shareWa(sheetId);
+$("#sCopy").onclick = () => copyFact(sheetId);
+$("#sImg").onclick = () => shareImage(sheetId);
+function randomFact() { let r; do { r = Math.floor(Math.random() * FACTS.length); } while (r === sheetId && FACTS.length > 1); openSheet(r); }
+(function swipe() {
+  let y0 = null; const sh = $("#sheet");
+  sh.addEventListener("touchstart", (e) => { if (sh.scrollTop <= 0) y0 = e.touches[0].clientY; }, { passive: true });
+  sh.addEventListener("touchend", (e) => { if (y0 != null && e.changedTouches[0].clientY - y0 > 90) closeSheet(); y0 = null; }, { passive: true });
+})();
+
+/* ===================== التصفّح ===================== */
+let curCat = "all", shown = 0, filtered = [];
+const PAGE = 30;
+function cardHTML(id) {
+  const c = catOf(id), f = FACTS[id];
+  return `<article class="card glass" data-id="${id}">
+    <div class="meta"><span class="chip" style="--cat:${c.c}">${c.e} ${c.n}</span><span style="direction:ltr">#${id + 1}</span></div>
+    <p class="t">${f[1]}</p>
+    <div class="meta"><span></span><div class="mini">
+      <button data-act="like" data-like="${id}" class="${isLiked(id) ? "liked" : ""}" aria-label="إعجاب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.1 4 7.1 4c2.1 0 3.6 1.1 4.9 2.8C13.3 5.1 14.8 4 16.9 4c4 0 6.2 4.2 4.7 7.7C19.5 16.4 12 21 12 21z"/></svg></button>
+      <button data-act="wa" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/></svg></button>
+      <button data-act="copy" aria-label="نسخ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></svg></button>
+    </div></div></article>`;
+}
+function listClick(e) {
+  const card = e.target.closest(".card"); if (!card) return;
+  const id = +card.dataset.id, b = e.target.closest("button[data-act]");
+  if (!b) return openSheet(id);
+  e.stopPropagation();
+  if (b.dataset.act === "like") toggleLike(id, b);
+  else if (b.dataset.act === "wa") shareWa(id);
+  else if (b.dataset.act === "copy") copyFact(id);
+}
+$("#list").addEventListener("click", listClick);
+$("#favList").addEventListener("click", listClick);
+function buildChips() {
+  const cnt = {}; FACTS.forEach((f) => (cnt[f[0]] = (cnt[f[0]] || 0) + 1));
+  let h = `<button data-c="all" class="on">✦ الكل<i>${FACTS.length}</i></button>`;
+  Object.keys(CATS).forEach((k) => { if (cnt[k]) h += `<button data-c="${k}" style="--cat:${CATS[k].c}">${CATS[k].e} ${CATS[k].n}<i>${cnt[k]}</i></button>`; });
+  $("#chips").innerHTML = h;
+  $("#chips").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; curCat = b.dataset.c;
+    document.querySelectorAll("#chips button").forEach((x) => x.classList.toggle("on", x === b)); applyFilter(); };
+}
+function applyFilter() {
+  const q = norm($("#q").value.trim());
+  filtered = [];
+  FACTS.forEach((f, i) => { if ((curCat === "all" || f[0] === curCat) && (!q || norm(f[1]).includes(q) || norm((CATS[f[0]] || {}).n || "").includes(q))) filtered.push(i); });
+  $("#list").innerHTML = ""; shown = 0;
+  $("#countNote").textContent = filtered.length ? `${filtered.length} معلومة` : "";
+  if (!filtered.length) $("#list").innerHTML = `<div class="empty"><div class="big">🔍</div>لا توجد نتائج… جرّب كلمة أخرى</div>`;
+  more();
+}
+function more() { if (shown >= filtered.length) return; const part = filtered.slice(shown, shown + PAGE); $("#list").insertAdjacentHTML("beforeend", part.map(cardHTML).join("")); shown += part.length; }
+let qT; $("#q").addEventListener("input", () => { clearTimeout(qT); qT = setTimeout(applyFilter, 200); });
+new IntersectionObserver((en) => { if (en[0].isIntersecting && curTab === "browse") more(); }, { rootMargin: "400px" }).observe($("#sentinel"));
+
+function renderFav() {
+  const l = likes(); $("#favCount").textContent = l.length ? l.length + " معلومة" : "";
+  $("#favList").innerHTML = l.length ? l.map(cardHTML).join("") : `<div class="empty"><div class="big">🤍</div>لم تُعجب بأي معلومة بعد.<br>اضغط على القلب لحفظ المعلومات التي تحبها هنا.</div>`;
+}
+
+/* ===================== التنقل ===================== */
+let curTab = "today", browseBuilt = false;
+function go(tab) {
+  curTab = tab;
+  document.querySelectorAll(".dock button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
+  document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "v-" + tab));
+  if (tab === "browse" && !browseBuilt) { browseBuilt = true; buildChips(); applyFilter(); }
+  if (tab === "fav") renderFav();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll(".dock button").forEach((b) => (b.onclick = () => go(b.dataset.tab)));
+
+/* ===================== الإشعارات ===================== */
+let notifOn = store.get("notif", false), notifHour = store.get("hour", 8);
+function tellSW(msg) { if ("serviceWorker" in navigator) navigator.serviceWorker.ready.then((r) => r.active && r.active.postMessage(msg)).catch(() => {}); }
+function hasNotif() { return "Notification" in window && "serviceWorker" in navigator; }
+async function registerPeriodic(on) {
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    if (!("periodicSync" in reg)) return false;
+    if (on) {
+      const st = await navigator.permissions.query({ name: "periodic-background-sync" }).catch(() => ({ state: "granted" }));
+      if (st.state === "denied") return false;
+      await reg.periodicSync.register("daily-fact", { minInterval: 6 * 60 * 60 * 1000 });
+      return true;
+    } else { await reg.periodicSync.unregister("daily-fact"); return true; }
+  } catch (e) { return false; }
+}
+async function setNotif(on) {
+  if (on) {
+    if (!hasNotif()) { toast("الإشعارات غير مدعومة في هذا المتصفح"); return renderNotif(); }
+    let p = Notification.permission;
+    if (p === "default") p = await Notification.requestPermission();
+    if (p !== "granted") { notifOn = false; store.set("notif", false); renderNotif(); if (p === "denied") openGuide("denied"); else toast("لم يتم التفعيل — اضغط «سماح» عند ظهور الطلب"); return; }
+  }
+  notifOn = on; store.set("notif", on);
+  tellSW({ type: "settings", on, hour: notifHour });
+  const periodic = await registerPeriodic(on);
+  store.set("periodic", periodic);
+  renderNotif();
+  if (on) { toast("تم تفعيل إشعار المعلومة اليومية 🔔"); tellSW({ type: "test" }); }
+  else toast("تم إيقاف الإشعارات");
+}
+function renderNotif() {
+  const on = notifOn && hasNotif() && Notification.permission === "granted";
+  $("#notifSwitch").classList.toggle("on", on); $("#notifSwitch2").classList.toggle("on", on);
+  $("#notifState").textContent = on ? `مفعّل • يصلك يومياً بعد الساعة ${hourLabel(notifHour)}` : "متوقف — اضغط للتفعيل";
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  let note = "";
+  if (!hasNotif()) note = "هذا المتصفح لا يدعم الإشعارات. ثبّت التطبيق من متصفح Chrome على أندرويد للحصول على أفضل تجربة.";
+  else if (isIOS) note = standalone ? "على الآيفون تظهر معلومة اليوم عند فتح التطبيق، والإشعار التلقائي اليومي يحتاج ربط خدمة إشعارات خارجية." : "على الآيفون: ثبّت التطبيق على الشاشة الرئيسية أولاً (iOS 16.4 أو أحدث).";
+  else if (!standalone) note = "لكي يصلك الإشعار يومياً تلقائياً، ثبّت التطبيق على هاتفك من زر «تثبيت الآن».";
+  else note = "التطبيق مثبّت ✓ سيصلك إشعار معلومة اليوم تلقائياً. يحدد نظام الهاتف التوقيت الدقيق حسب استخدامك والبطارية.";
+  $("#notifNote").textContent = note;
+  if (typeof renderSetup === "function" && $("#onb")) try { renderSetup(); } catch (e) {}
+}
+function hourLabel(h) { const pm = h >= 12, hh = h % 12 || 12; return hh + (pm ? " مساءً" : " صباحاً"); }
+(function hourSel() {
+  const s = $("#hourSel"); for (let h = 5; h <= 22; h++) s.insertAdjacentHTML("beforeend", `<option value="${h}">${hourLabel(h)}</option>`);
+  s.value = notifHour;
+  s.onchange = () => { notifHour = +s.value; store.set("hour", notifHour); tellSW({ type: "settings", on: notifOn, hour: notifHour }); renderNotif(); toast("تم حفظ وقت الإشعار ✓"); };
+})();
+$("#notifSwitch").onclick = () => (notifOn ? setNotif(false) : enableNotif());
+$("#notifSwitch2").onclick = () => (notifOn ? setNotif(false) : enableNotif());
+function testNotif() {
+  if (!hasNotif()) return toast("الإشعارات غير مدعومة هنا");
+  if (Notification.permission !== "granted") return enableNotif();
+  tellSW({ type: "test" }); toast("تم إرسال إشعار تجريبي 🔔");
+}
+
+/* ===================== التثبيت (ذكي حسب الجهاز) ===================== */
+const UA = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(UA);
+const inApp = /FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|Line\/|WhatsApp|Telegram|GSA\//i.test(UA) || (isAndroid && /; wv\)/.test(UA));
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; renderSetup(); });
+window.addEventListener("appinstalled", () => { deferredPrompt = null; store.set("installed", true); toast("تم تثبيت التطبيق ✓ افتحه من أيقونته ✦"); renderSetup(); });
+const IC = {
+  share: '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M8 11H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></span>',
+  plus: '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>',
+  dots: '<span class="ico" style="color:#111;font-weight:900">⋮</span>',
+  menu: '<span class="ico" style="color:#111;font-weight:900">☰</span>'
+};
+function steps(list) { return '<div class="gsteps">' + list.map((t, i) => `<div class="gstep"><span class="n">${i + 1}</span><div>${t}</div></div>`).join("") + "</div>"; }
+function openGuide(mode) {
+  let h = "", arrow = false;
+  if (mode === "denied") {
+    h = `<div class="gtitle">🔕 الإشعارات محظورة</div><p class="gsub">سبق أن رفضت الإشعارات، لذلك لا يستطيع التطبيق طلبها مرة أخرى. فعّلها يدوياً:</p>` +
+      steps(isIOS ? ["افتح <b>الإعدادات</b> في الآيفون", "اختر <b>الإشعارات</b> ثم ابحث عن «كل يوم معلومة»", "فعّل <b>السماح بالإشعارات</b>"]
+                  : ["اضغط على علامة القفل 🔒 بجانب الرابط أعلى الشاشة، أو اضغط مطولاً على أيقونة التطبيق ثم ⓘ", "اختر <b>الأذونات</b> أو <b>الإشعارات</b>", "اختر <b>سماح</b> ثم ارجع واضغط «تفعيل»"]);
+  } else if (inApp) {
+    h = `<div class="gtitle">🌐 افتح الرابط في المتصفح أولاً</div><p class="gsub">أنت تتصفح من داخل تطبيق آخر (واتساب أو إنستغرام أو غيره)، ولا يمكن التثبيت من هنا.</p>`;
+    if (isAndroid) {
+      const u = location.href.replace(/^https?:\/\//, "");
+      h += `<a class="btn" style="width:100%;margin:14px 0 6px" href="intent://${u}#Intent;scheme=https;package=com.android.chrome;end">فتح في Chrome الآن</a>` +
+        steps(["أو اضغط ⋮ أعلى الشاشة", "اختر <b>فتح في Chrome</b> أو <b>فتح في المتصفح</b>"]);
+    } else {
+      h += steps(["اضغط زر <b>⋯</b> أو أيقونة البوصلة 🧭 أسفل أو أعلى الشاشة", "اختر <b>فتح في Safari</b>", "ثم ثبّت التطبيق من زر المشاركة " + IC.share]);
+    }
+    h += `<button class="btn ghost" style="width:100%" onclick="copyText(appUrl(),'تم نسخ الرابط ✓ الصقه في المتصفح')">نسخ الرابط</button>`;
+  } else if (isIOS) {
+    const chrome = /CriOS/i.test(UA), other = /FxiOS|EdgiOS|OPiOS/i.test(UA);
+    if (other) {
+      h = `<div class="gtitle">📲 ثبّت التطبيق على الآيفون</div><p class="gsub">للحصول على أفضل تجربة افتح الرابط في <b>Safari</b> ثم:</p>` + steps(["اضغط زر المشاركة " + IC.share, "اختر <b>إضافة إلى الشاشة الرئيسية</b> " + IC.plus, "اضغط <b>إضافة</b> ✓"]) +
+        `<button class="btn ghost" style="width:100%" onclick="copyText(appUrl(),'تم نسخ الرابط ✓')">نسخ الرابط</button>`;
+    } else {
+      h = `<div class="gtitle">📲 ثبّت التطبيق على الآيفون</div><p class="gsub">ثلاث ضغطات فقط:</p>` +
+        steps([(chrome ? "اضغط زر المشاركة " + IC.share + " أعلى الشاشة بجانب الرابط" : "اضغط زر المشاركة " + IC.share + " أسفل الشاشة"),
+               "مرّر للأسفل واختر <b>إضافة إلى الشاشة الرئيسية</b> " + IC.plus, "اضغط <b>إضافة</b> في الأعلى ✓"]) +
+        `<p class="gsub">بعدها افتح التطبيق من أيقونته ✦ واضغط «تفعيل الإشعار».</p>`;
+      arrow = !chrome;
+    }
+  } else if (/SamsungBrowser/i.test(UA)) {
+    h = `<div class="gtitle">📲 ثبّت التطبيق</div>` + steps(["اضغط " + IC.menu + " أسفل الشاشة", "اختر <b>إضافة صفحة إلى</b>", "اختر <b>الشاشة الرئيسية</b> ثم <b>إضافة</b> ✓"]);
+  } else if (isAndroid) {
+    h = `<div class="gtitle">📲 ثبّت التطبيق</div>` + steps(["اضغط " + IC.dots + " أعلى يمين الشاشة", "اختر <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>", "اضغط <b>تثبيت</b> ✓"]) +
+      `<p class="gsub">بعد التثبيت افتح التطبيق من أيقونته ✦ واضغط «تفعيل الإشعار».</p>`;
+  } else {
+    h = `<div class="gtitle">💻 ثبّت التطبيق على الكمبيوتر</div>` + steps(["اضغط أيقونة التثبيت ⊕ في شريط العنوان، أو من قائمة المتصفح ⋮", "اختر <b>تثبيت كل يوم معلومة</b>"]) +
+      `<p class="gsub">وللهاتف: افتح الرابط نفسه من جوالك.</p>`;
+  }
+  $("#guideBody").innerHTML = h;
+  $("#guideBg").classList.add("on"); $("#guide").classList.add("on");
+  $("#arrowDown").classList.toggle("on", arrow); $("#guide").style.paddingBottom = arrow ? "80px" : "";
+}
+function closeGuide() { $("#guideBg").classList.remove("on"); $("#guide").classList.remove("on"); $("#arrowDown").classList.remove("on"); }
+async function installApp() {
+  if (isStandalone()) return toast("التطبيق مثبّت على جهازك ✓");
+  if (deferredPrompt && !inApp) {
+    deferredPrompt.prompt();
+    const r = await deferredPrompt.userChoice.catch(() => null);
+    deferredPrompt = null;
+    if (r && r.outcome === "accepted") { store.set("installed", true); toast("جارٍ التثبيت… ستجد الأيقونة بين تطبيقاتك ✦"); }
+    renderSetup(); return;
+  }
+  openGuide("install");
+}
+function renderInstall() {
+  if (isStandalone()) { $("#installTxt").textContent = "التطبيق مثبّت على جهازك ويعمل بدون إنترنت ✓"; $("#installBtn").style.display = "none"; }
+}
+function dismissOnb() { store.set("onbHide", Date.now()); $("#onb").style.display = "none"; }
+function renderSetup() {
+  const inst = isStandalone() || store.get("installed", false);
+  const nOn = notifOn && hasNotif() && Notification.permission === "granted";
+  const iosNeedsInstall = isIOS && !isStandalone();
+  $("#installTop").style.display = isStandalone() ? "none" : "grid";
+  $("#bellDot").style.display = nOn ? "none" : "block";
+  $("#bellTop").classList.toggle("on", nOn);
+  const si = $("#stInstall"), sn = $("#stNotif");
+  si.classList.toggle("done", inst); si.querySelector(".n").textContent = inst ? "✓" : "1"; si.querySelector(".go").textContent = inst ? "تم" : "تثبيت";
+  sn.classList.toggle("done", nOn); sn.querySelector(".n").textContent = nOn ? "✓" : "2"; sn.querySelector(".go").textContent = nOn ? "مفعّل" : "تفعيل";
+  sn.classList.toggle("wait", iosNeedsInstall && !nOn);
+  $("#stNotifSub").textContent = iosNeedsInstall && !nOn ? "على الآيفون: بعد تثبيت التطبيق أولاً" : nOn ? "سيصلك إشعار معلومة اليوم 🔔" : "ضغطة واحدة ثم «سماح»";
+  si.classList.toggle("next", !inst); sn.classList.toggle("next", inst && !nOn);
+  const hidden = Date.now() - store.get("onbHide", 0) < 3 * 86400000;
+  $("#onb").style.display = (inst && nOn) || hidden ? "none" : "block";
+}
+async function enableNotif() {
+  if (notifOn && Notification.permission === "granted") return toast("الإشعار مفعّل ✓");
+  if (isIOS && !isStandalone()) { toast("على الآيفون ثبّت التطبيق أولاً ثم فعّل الإشعار"); return openGuide("install"); }
+  if (!hasNotif()) { toast("هذا المتصفح لا يدعم الإشعارات"); return openGuide("install"); }
+  if (Notification.permission === "denied") return openGuide("denied");
+  await setNotif(true);
+}
+function bellTap() {
+  if (notifOn && hasNotif() && Notification.permission === "granted") { go("more"); toast("الإشعار مفعّل ✓ يمكنك تغيير الوقت أو إيقافه من هنا"); }
+  else enableNotif();
+}
+
+/* ===================== حجم الخط ===================== */
+function applyFs() { const f = store.get("fs", 1); document.documentElement.style.setProperty("--fs", f); $("#fsLbl").textContent = Math.round(f * 100) + "%"; }
+function setFs(d) { let f = Math.round((store.get("fs", 1) + d) * 10) / 10; f = Math.max(0.8, Math.min(1.4, f)); store.set("fs", f); applyFs(); }
+
+/* ===================== الاتصال ===================== */
+function renderNet() { const on = navigator.onLine; $("#netPill").classList.toggle("off", !on); $("#netTxt").textContent = on ? "متصل" : "بدون إنترنت"; }
+window.addEventListener("online", () => { renderNet(); flushQueue().then(() => Promise.all(["visitors", "visits", "shares"].map(refreshCount))).then(renderStats); toast("عاد الاتصال ✓"); });
+window.addEventListener("offline", () => { renderNet(); toast("أنت الآن بدون إنترنت — التطبيق يعمل عادي ✓"); });
+
+/* ===================== التشغيل ===================== */
+["#mailLink", "#mailLink2"].forEach((s) => { const a = $(s); a.textContent = EMAIL; a.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("طلب تصميم — من تطبيق كل يوم معلومة"); });
+applyFs(); renderNet(); renderToday(); renderStats(); renderFavBadge(); renderNotif(); renderInstall(); renderSetup();
+trackVisit();
+
+(function deepLink() {
+  const p = new URLSearchParams(location.search);
+  const f = p.get("f"), tab = p.get("tab");
+  if (tab && ["today", "browse", "fav", "more"].includes(tab)) go(tab);
+  if (f != null && FACTS[+f]) setTimeout(() => openSheet(+f), $("#intro") ? 3500 : 300);
+})();
+
+document.addEventListener("visibilitychange", () => { if (!document.hidden && dateKey(new Date()) !== todayKey) renderToday(); });
+
+if ("serviceWorker" in navigator) {
+  const hadCtrl = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then(() => {
+    tellSW({ type: "settings", on: notifOn && hasNotif() && Notification.permission === "granted", hour: notifHour });
+    tellSW({ type: "seen" });
+    if (notifOn && Notification.permission === "granted") registerPeriodic(true);
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener("message", (e) => {
+    if (e.data && e.data.type === "open") { const u = new URL(e.data.url); const f = u.searchParams.get("f"); if (f != null && FACTS[+f]) openSheet(+f); }
+  });
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadCtrl && !reloaded) { reloaded = true; location.reload(); } });
+}
+</script>
+</body>
+</html>
