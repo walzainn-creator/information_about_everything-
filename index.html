@@ -208,6 +208,36 @@ a{color:inherit;text-decoration:none}
 .toast{position:fixed;top:calc(16px + var(--safe-t));left:50%;transform:translate(-50%,-150%);z-index:95;padding:12px 18px;border-radius:16px;background:rgba(24,22,44,.92);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font-size:13.5px;transition:transform .4s cubic-bezier(.2,1.3,.4,1);max-width:90vw;text-align:center;box-shadow:0 14px 40px -10px #000}
 .toast.on{transform:translate(-50%,0)}
 
+.ibtn{position:relative}
+.ibtn .pdot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 0 rgba(251,113,133,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(251,113,133,.7)}70%{box-shadow:0 0 0 9px rgba(251,113,133,0)}100%{box-shadow:0 0 0 0 rgba(251,113,133,0)}}
+.ibtn.hl{background:linear-gradient(135deg,var(--a1),#6d28d9);border-color:transparent;box-shadow:0 8px 24px -8px rgba(139,92,246,.9)}
+.ibtn.on{color:#fde68a}
+.pill.off{display:inline-flex}.pill{display:none}
+.onb{padding:16px;border-radius:24px;margin-bottom:14px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(34,211,238,.10));border:1px solid rgba(167,139,250,.35);animation:viewIn .5s both}
+.onb-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.onb-h b{font-size:15px}
+.onb-h button{width:30px;height:30px;border-radius:10px;color:var(--mute);font-size:18px}
+.step{width:100%;display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:rgba(0,0,0,.25);border:1px solid var(--line);text-align:right;transition:transform .15s}
+.step+.step{margin-top:8px}
+.step:active{transform:scale(.97)}
+.step .n{width:34px;height:34px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.1)}
+.step div{flex:1;min-width:0}.step b{display:block;font-size:14px}.step small{font-size:11.5px;color:var(--mute)}
+.step .go{font-size:13px;font-weight:600;padding:8px 14px;border-radius:12px;background:linear-gradient(135deg,var(--a1),#6d28d9);white-space:nowrap}
+.step.next .go{animation:pulseBtn 1.8s infinite}
+@keyframes pulseBtn{0%,100%{box-shadow:0 0 0 0 rgba(139,92,246,.7)}50%{box-shadow:0 0 0 8px rgba(139,92,246,0)}}
+.step.done .n{background:#16a34a}.step.done .go{background:rgba(74,222,128,.15);color:#86efac}
+.step.wait{opacity:.55}
+.gsteps{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.gstep{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;line-height:1.7}
+.gstep .n{width:28px;height:28px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px;background:linear-gradient(135deg,var(--a1),#6d28d9)}
+.gstep .ico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#fff;color:#0a84ff;vertical-align:middle;margin:0 4px}
+.gstep .ico svg{width:18px;height:18px}
+.gtitle{font-size:18px;font-weight:700;margin-bottom:4px}
+.gsub{font-size:13px;color:var(--mute);line-height:1.8}
+.arrow-down{position:fixed;bottom:calc(6px + var(--safe-b));left:50%;transform:translateX(-50%);z-index:80;font-size:40px;display:none;animation:bounce 1s infinite;filter:drop-shadow(0 0 12px rgba(251,191,36,.8))}
+.arrow-down.on{display:block}
+@keyframes bounce{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 @media (min-width:600px){.bento{gap:12px}}
 </style>
@@ -234,11 +264,17 @@ a{color:inherit;text-decoration:none}
     <div class="brand"><h1>كل يوم معلومة</h1><small>معرفة جديدة تصلك يومياً</small></div>
     <div class="sp"></div>
     <span class="pill" id="netPill"><span class="dot"></span><span id="netTxt">متصل</span></span>
-    <button class="ibtn" id="installTop" style="display:none" title="تثبيت التطبيق" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></button>
+    <button class="ibtn" id="bellTop" title="الإشعارات" onclick="bellTap()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="pdot" id="bellDot"></span></button>
+    <button class="ibtn hl" id="installTop" title="تثبيت التطبيق" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg></button>
   </header>
 
   <!-- ===== اليوم ===== -->
   <section class="view active" id="v-today">
+    <div class="onb" id="onb" style="display:none">
+      <div class="onb-h"><b>✨ ابدأ في خطوتين فقط</b><button onclick="dismissOnb()" aria-label="إخفاء">×</button></div>
+      <button class="step" id="stInstall" onclick="installApp()"><span class="n">1</span><div><b>ثبّت التطبيق على هاتفك</b><small>مجاناً — يظهر بأيقونته ويعمل بدون إنترنت</small></div><span class="go">تثبيت</span></button>
+      <button class="step" id="stNotif" onclick="enableNotif()"><span class="n">2</span><div><b>فعّل إشعار معلومة اليوم</b><small id="stNotifSub">ضغطة واحدة ثم «سماح»</small></div><span class="go">تفعيل</span></button>
+    </div>
     <div class="dates">
       <div><div class="day" id="dDay"></div><div class="hijri" id="dHijri"></div></div>
       <div class="num">المعلومة رقم<b id="dNum"></b></div>
@@ -352,7 +388,7 @@ a{color:inherit;text-decoration:none}
       <div class="d1">Design by</div>
       <div class="d2">Wail Elzain</div>
       <div class="d3">ادعوا لي 🤲<br>تمنياتي لكم بالتوفيق</div>
-      <div class="d4">كل يوم معلومة • الإصدار 1.0</div>
+      <div class="d4">كل يوم معلومة • الإصدار 1.1</div>
     </div>
   </section>
 </div>
@@ -383,6 +419,10 @@ a{color:inherit;text-decoration:none}
   </div>
 </div>
 
+<div class="sheet-bg" id="guideBg" onclick="closeGuide()"></div>
+<div class="sheet" id="guide"><div class="grab"></div><div id="guideBody"></div>
+  <button class="btn ghost" style="width:100%;margin-top:6px" onclick="closeGuide()">فهمت</button></div>
+<div class="arrow-down" id="arrowDown">⬇️</div>
 <div class="toast" id="toast"></div>
 
 <script src="facts.js"></script>
@@ -706,7 +746,7 @@ async function setNotif(on) {
     if (!hasNotif()) { toast("الإشعارات غير مدعومة في هذا المتصفح"); return renderNotif(); }
     let p = Notification.permission;
     if (p === "default") p = await Notification.requestPermission();
-    if (p !== "granted") { toast("لم يتم السماح بالإشعارات من إعدادات الهاتف"); notifOn = false; store.set("notif", false); return renderNotif(); }
+    if (p !== "granted") { notifOn = false; store.set("notif", false); renderNotif(); if (p === "denied") openGuide("denied"); else toast("لم يتم التفعيل — اضغط «سماح» عند ظهور الطلب"); return; }
   }
   notifOn = on; store.set("notif", on);
   tellSW({ type: "settings", on, hour: notifHour });
@@ -724,10 +764,11 @@ function renderNotif() {
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   let note = "";
   if (!hasNotif()) note = "هذا المتصفح لا يدعم الإشعارات. ثبّت التطبيق من متصفح Chrome على أندرويد للحصول على أفضل تجربة.";
-  else if (isIOS) note = "على الآيفون: ثبّت التطبيق على الشاشة الرئيسية أولاً (iOS 16.4 أو أحدث)، وستظهر معلومة اليوم عند فتح التطبيق.";
+  else if (isIOS) note = standalone ? "على الآيفون تظهر معلومة اليوم عند فتح التطبيق، والإشعار التلقائي اليومي يحتاج ربط خدمة إشعارات خارجية." : "على الآيفون: ثبّت التطبيق على الشاشة الرئيسية أولاً (iOS 16.4 أو أحدث).";
   else if (!standalone) note = "لكي يصلك الإشعار يومياً تلقائياً، ثبّت التطبيق على هاتفك من زر «تثبيت الآن».";
   else note = "التطبيق مثبّت ✓ سيصلك إشعار معلومة اليوم تلقائياً. يحدد نظام الهاتف التوقيت الدقيق حسب استخدامك والبطارية.";
   $("#notifNote").textContent = note;
+  if (typeof renderSetup === "function" && $("#onb")) try { renderSetup(); } catch (e) {}
 }
 function hourLabel(h) { const pm = h >= 12, hh = h % 12 || 12; return hh + (pm ? " مساءً" : " صباحاً"); }
 (function hourSel() {
@@ -735,26 +776,113 @@ function hourLabel(h) { const pm = h >= 12, hh = h % 12 || 12; return hh + (pm ?
   s.value = notifHour;
   s.onchange = () => { notifHour = +s.value; store.set("hour", notifHour); tellSW({ type: "settings", on: notifOn, hour: notifHour }); renderNotif(); toast("تم حفظ وقت الإشعار ✓"); };
 })();
-$("#notifSwitch").onclick = () => setNotif(!notifOn);
-$("#notifSwitch2").onclick = () => setNotif(!notifOn);
+$("#notifSwitch").onclick = () => (notifOn ? setNotif(false) : enableNotif());
+$("#notifSwitch2").onclick = () => (notifOn ? setNotif(false) : enableNotif());
 function testNotif() {
   if (!hasNotif()) return toast("الإشعارات غير مدعومة هنا");
-  if (Notification.permission !== "granted") return setNotif(true);
+  if (Notification.permission !== "granted") return enableNotif();
   tellSW({ type: "test" }); toast("تم إرسال إشعار تجريبي 🔔");
 }
 
-/* ===================== التثبيت ===================== */
+/* ===================== التثبيت (ذكي حسب الجهاز) ===================== */
+const UA = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(UA);
+const inApp = /FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|Line\/|WhatsApp|Telegram|GSA\//i.test(UA) || (isAndroid && /; wv\)/.test(UA));
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 let deferredPrompt = null;
-window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; $("#installTop").style.display = "grid"; });
-window.addEventListener("appinstalled", () => { deferredPrompt = null; $("#installTop").style.display = "none"; toast("تم تثبيت التطبيق ✓"); renderInstall(); });
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; renderSetup(); });
+window.addEventListener("appinstalled", () => { deferredPrompt = null; store.set("installed", true); toast("تم تثبيت التطبيق ✓ افتحه من أيقونته ✦"); renderSetup(); });
+const IC = {
+  share: '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M8 11H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/></svg></span>',
+  plus: '<span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>',
+  dots: '<span class="ico" style="color:#111;font-weight:900">⋮</span>',
+  menu: '<span class="ico" style="color:#111;font-weight:900">☰</span>'
+};
+function steps(list) { return '<div class="gsteps">' + list.map((t, i) => `<div class="gstep"><span class="n">${i + 1}</span><div>${t}</div></div>`).join("") + "</div>"; }
+function openGuide(mode) {
+  let h = "", arrow = false;
+  if (mode === "denied") {
+    h = `<div class="gtitle">🔕 الإشعارات محظورة</div><p class="gsub">سبق أن رفضت الإشعارات، لذلك لا يستطيع التطبيق طلبها مرة أخرى. فعّلها يدوياً:</p>` +
+      steps(isIOS ? ["افتح <b>الإعدادات</b> في الآيفون", "اختر <b>الإشعارات</b> ثم ابحث عن «كل يوم معلومة»", "فعّل <b>السماح بالإشعارات</b>"]
+                  : ["اضغط على علامة القفل 🔒 بجانب الرابط أعلى الشاشة، أو اضغط مطولاً على أيقونة التطبيق ثم ⓘ", "اختر <b>الأذونات</b> أو <b>الإشعارات</b>", "اختر <b>سماح</b> ثم ارجع واضغط «تفعيل»"]);
+  } else if (inApp) {
+    h = `<div class="gtitle">🌐 افتح الرابط في المتصفح أولاً</div><p class="gsub">أنت تتصفح من داخل تطبيق آخر (واتساب أو إنستغرام أو غيره)، ولا يمكن التثبيت من هنا.</p>`;
+    if (isAndroid) {
+      const u = location.href.replace(/^https?:\/\//, "");
+      h += `<a class="btn" style="width:100%;margin:14px 0 6px" href="intent://${u}#Intent;scheme=https;package=com.android.chrome;end">فتح في Chrome الآن</a>` +
+        steps(["أو اضغط ⋮ أعلى الشاشة", "اختر <b>فتح في Chrome</b> أو <b>فتح في المتصفح</b>"]);
+    } else {
+      h += steps(["اضغط زر <b>⋯</b> أو أيقونة البوصلة 🧭 أسفل أو أعلى الشاشة", "اختر <b>فتح في Safari</b>", "ثم ثبّت التطبيق من زر المشاركة " + IC.share]);
+    }
+    h += `<button class="btn ghost" style="width:100%" onclick="copyText(appUrl(),'تم نسخ الرابط ✓ الصقه في المتصفح')">نسخ الرابط</button>`;
+  } else if (isIOS) {
+    const chrome = /CriOS/i.test(UA), other = /FxiOS|EdgiOS|OPiOS/i.test(UA);
+    if (other) {
+      h = `<div class="gtitle">📲 ثبّت التطبيق على الآيفون</div><p class="gsub">للحصول على أفضل تجربة افتح الرابط في <b>Safari</b> ثم:</p>` + steps(["اضغط زر المشاركة " + IC.share, "اختر <b>إضافة إلى الشاشة الرئيسية</b> " + IC.plus, "اضغط <b>إضافة</b> ✓"]) +
+        `<button class="btn ghost" style="width:100%" onclick="copyText(appUrl(),'تم نسخ الرابط ✓')">نسخ الرابط</button>`;
+    } else {
+      h = `<div class="gtitle">📲 ثبّت التطبيق على الآيفون</div><p class="gsub">ثلاث ضغطات فقط:</p>` +
+        steps([(chrome ? "اضغط زر المشاركة " + IC.share + " أعلى الشاشة بجانب الرابط" : "اضغط زر المشاركة " + IC.share + " أسفل الشاشة"),
+               "مرّر للأسفل واختر <b>إضافة إلى الشاشة الرئيسية</b> " + IC.plus, "اضغط <b>إضافة</b> في الأعلى ✓"]) +
+        `<p class="gsub">بعدها افتح التطبيق من أيقونته ✦ واضغط «تفعيل الإشعار».</p>`;
+      arrow = !chrome;
+    }
+  } else if (/SamsungBrowser/i.test(UA)) {
+    h = `<div class="gtitle">📲 ثبّت التطبيق</div>` + steps(["اضغط " + IC.menu + " أسفل الشاشة", "اختر <b>إضافة صفحة إلى</b>", "اختر <b>الشاشة الرئيسية</b> ثم <b>إضافة</b> ✓"]);
+  } else if (isAndroid) {
+    h = `<div class="gtitle">📲 ثبّت التطبيق</div>` + steps(["اضغط " + IC.dots + " أعلى يمين الشاشة", "اختر <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>", "اضغط <b>تثبيت</b> ✓"]) +
+      `<p class="gsub">بعد التثبيت افتح التطبيق من أيقونته ✦ واضغط «تفعيل الإشعار».</p>`;
+  } else {
+    h = `<div class="gtitle">💻 ثبّت التطبيق على الكمبيوتر</div>` + steps(["اضغط أيقونة التثبيت ⊕ في شريط العنوان، أو من قائمة المتصفح ⋮", "اختر <b>تثبيت كل يوم معلومة</b>"]) +
+      `<p class="gsub">وللهاتف: افتح الرابط نفسه من جوالك.</p>`;
+  }
+  $("#guideBody").innerHTML = h;
+  $("#guideBg").classList.add("on"); $("#guide").classList.add("on");
+  $("#arrowDown").classList.toggle("on", arrow); $("#guide").style.paddingBottom = arrow ? "80px" : "";
+}
+function closeGuide() { $("#guideBg").classList.remove("on"); $("#guide").classList.remove("on"); $("#arrowDown").classList.remove("on"); }
 async function installApp() {
-  if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice.catch(() => {}); deferredPrompt = null; $("#installTop").style.display = "none"; return; }
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) toast("في Safari: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»");
-  else toast("من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»");
+  if (isStandalone()) return toast("التطبيق مثبّت على جهازك ✓");
+  if (deferredPrompt && !inApp) {
+    deferredPrompt.prompt();
+    const r = await deferredPrompt.userChoice.catch(() => null);
+    deferredPrompt = null;
+    if (r && r.outcome === "accepted") { store.set("installed", true); toast("جارٍ التثبيت… ستجد الأيقونة بين تطبيقاتك ✦"); }
+    renderSetup(); return;
+  }
+  openGuide("install");
 }
 function renderInstall() {
-  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  if (standalone) { $("#installTxt").textContent = "التطبيق مثبّت على جهازك ويعمل بدون إنترنت ✓"; $("#installBtn").style.display = "none"; }
+  if (isStandalone()) { $("#installTxt").textContent = "التطبيق مثبّت على جهازك ويعمل بدون إنترنت ✓"; $("#installBtn").style.display = "none"; }
+}
+function dismissOnb() { store.set("onbHide", Date.now()); $("#onb").style.display = "none"; }
+function renderSetup() {
+  const inst = isStandalone() || store.get("installed", false);
+  const nOn = notifOn && hasNotif() && Notification.permission === "granted";
+  const iosNeedsInstall = isIOS && !isStandalone();
+  $("#installTop").style.display = isStandalone() ? "none" : "grid";
+  $("#bellDot").style.display = nOn ? "none" : "block";
+  $("#bellTop").classList.toggle("on", nOn);
+  const si = $("#stInstall"), sn = $("#stNotif");
+  si.classList.toggle("done", inst); si.querySelector(".n").textContent = inst ? "✓" : "1"; si.querySelector(".go").textContent = inst ? "تم" : "تثبيت";
+  sn.classList.toggle("done", nOn); sn.querySelector(".n").textContent = nOn ? "✓" : "2"; sn.querySelector(".go").textContent = nOn ? "مفعّل" : "تفعيل";
+  sn.classList.toggle("wait", iosNeedsInstall && !nOn);
+  $("#stNotifSub").textContent = iosNeedsInstall && !nOn ? "على الآيفون: بعد تثبيت التطبيق أولاً" : nOn ? "سيصلك إشعار معلومة اليوم 🔔" : "ضغطة واحدة ثم «سماح»";
+  si.classList.toggle("next", !inst); sn.classList.toggle("next", inst && !nOn);
+  const hidden = Date.now() - store.get("onbHide", 0) < 3 * 86400000;
+  $("#onb").style.display = (inst && nOn) || hidden ? "none" : "block";
+}
+async function enableNotif() {
+  if (notifOn && Notification.permission === "granted") return toast("الإشعار مفعّل ✓");
+  if (isIOS && !isStandalone()) { toast("على الآيفون ثبّت التطبيق أولاً ثم فعّل الإشعار"); return openGuide("install"); }
+  if (!hasNotif()) { toast("هذا المتصفح لا يدعم الإشعارات"); return openGuide("install"); }
+  if (Notification.permission === "denied") return openGuide("denied");
+  await setNotif(true);
+}
+function bellTap() {
+  if (notifOn && hasNotif() && Notification.permission === "granted") { go("more"); toast("الإشعار مفعّل ✓ يمكنك تغيير الوقت أو إيقافه من هنا"); }
+  else enableNotif();
 }
 
 /* ===================== حجم الخط ===================== */
@@ -768,7 +896,7 @@ window.addEventListener("offline", () => { renderNet(); toast("أنت الآن �
 
 /* ===================== التشغيل ===================== */
 ["#mailLink", "#mailLink2"].forEach((s) => { const a = $(s); a.textContent = EMAIL; a.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("طلب تصميم — من تطبيق كل يوم معلومة"); });
-applyFs(); renderNet(); renderToday(); renderStats(); renderFavBadge(); renderNotif(); renderInstall();
+applyFs(); renderNet(); renderToday(); renderStats(); renderFavBadge(); renderNotif(); renderInstall(); renderSetup();
 trackVisit();
 
 (function deepLink() {

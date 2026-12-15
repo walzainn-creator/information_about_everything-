@@ -1,5 +1,5 @@
 /* كل يوم معلومة — Service Worker | Design: Wail Elzain */
-const VERSION = "v1.0.0";
+const VERSION = "v1.1.0";
 const APP_CACHE = "daily-fact-app-" + VERSION;
 const RUNTIME = "daily-fact-runtime";
 const META = "daily-fact-meta";

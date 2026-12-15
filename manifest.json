@@ -1,7 +1,7 @@
 {
   "name": "كل يوم معلومة",
   "short_name": "كل يوم معلومة",
-  "description": "معلومة جديدة كل يوم من كل مجالات المعرفة — تصميم وائل الزين",
+  "description": "أكثر من 2000 معلومة قصيرة من كل مجالات المعرفة، ومعلومة جديدة تصلك كل يوم — تصميم وائل الزين",
   "lang": "ar",
   "dir": "rtl",
   "id": "./",
@@ -11,14 +11,71 @@
   "orientation": "portrait",
   "background_color": "#06060c",
   "theme_color": "#06060c",
-  "categories": ["education", "books", "lifestyle"],
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "معلومة اليوم", "url": "./?tab=today", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "تصفّح المعلومات", "url": "./?tab=browse", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    {
+      "name": "معلومة اليوم",
+      "url": "./?tab=today",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "تصفّح المعلومات",
+      "url": "./?tab=browse",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/s1.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "معلومة اليوم"
+    },
+    {
+      "src": "screenshots/s2.jpg",
+      "sizes": "1080x1920",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "تصفّح أكثر من 2000 معلومة"
+    }
   ]
 }
