@@ -922,5 +922,45 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadCtrl && !reloaded) { reloaded = true; location.reload(); } });
 }
 </script>
+<!-- Wail Elzain signature v2 -->
+<style>
+/* Wail Elzain signature v2 — letters rise + gold lines (no 3D, solid colours, stays visible) */
+#wz{direction:ltr;position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 45%,#16233f 0,#070b14 70%);pointer-events:none;animation:wzOut .6s ease 3.6s forwards}
+#wz .wzc{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 6vw}
+#wz .wzby{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.55em;color:#c9d3e6;opacity:0;animation:wzIn .7s ease .2s both;padding-inline-start:.55em}
+#wz .wzn{position:relative;display:flex;gap:.06em;font:900 clamp(30px,10vw,54px)/1 Georgia,"Times New Roman",serif;letter-spacing:.04em;color:#f3c552;text-shadow:0 1px 0 #fff2bf,0 2px 0 #b07a18,0 6px 18px #f1c04c55;overflow:hidden;padding:.12em .1em}
+#wz .wzn i{font-style:normal;display:inline-block;opacity:0;transform:translateY(.7em);animation:wzUp .55s cubic-bezier(.2,.8,.25,1) both}
+#wz .wzn .sp{width:.35em}
+#wz .wzn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-18deg);animation:wzShine 1s ease 2.1s both}
+#wz .wzl2{display:flex;align-items:center;gap:10px;width:min(78vw,340px)}
+#wz .wzl2 b{flex:1;height:2px;background:linear-gradient(90deg,transparent,#f1c04c);transform:scaleX(0);transform-origin:right;animation:wzLine .8s ease 1.4s both}
+#wz .wzl2 b:last-child{background:linear-gradient(270deg,transparent,#f1c04c);transform-origin:left}
+#wz .wzl2 em{width:9px;height:9px;background:#f1c04c;transform:rotate(45deg) scale(0);animation:wzDot .45s ease 1.25s both;box-shadow:0 0 10px #f1c04c}
+#wz .wzar{font:700 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#e8edf7;opacity:0;animation:wzIn .7s ease 2s both}
+@keyframes wzUp{to{opacity:1;transform:none}}
+@keyframes wzIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wzLine{to{transform:scaleX(1)}}
+@keyframes wzDot{to{transform:rotate(45deg) scale(1)}}
+@keyframes wzShine{from{left:-60%}to{left:120%}}
+@keyframes wzOut{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#wz *,#wz *::after{animation:none!important;opacity:1!important;transform:none!important}#wz .wzl2 em{transform:rotate(45deg)!important}#wz .wzn::after{display:none}}
+</style>
+<script>
+(function(){
+ function wzHTML(){
+  var t='WAIL ELZAIN',h='',d=.35,k,c;
+  for(k=0;k<t.length;k++){c=t[k];if(c===' '){h+='<i class="sp"></i>';continue}h+='<i style="animation-delay:'+d.toFixed(2)+'s">'+c+'</i>';d+=.08}
+  return '<div class="wzc"><div class="wzby">DESIGNED BY</div><div class="wzn">'+h+'</div><div class="wzl2"><b></b><em></em><b></b></div></div>';
+ }
+ try{
+  var seen=false;try{seen=sessionStorage.getItem('wzs')==='1'}catch(e){}
+  if(!seen){
+   document.body.insertAdjacentHTML('beforeend','<div id="wz" aria-hidden="true">'+wzHTML()+'</div>');
+   try{sessionStorage.setItem('wzs','1')}catch(e){}
+   setTimeout(function(){var z=document.getElementById('wz');if(z)z.remove()},4700);
+  }
+ }catch(e){}
+})();
+</script>
 </body>
 </html>
