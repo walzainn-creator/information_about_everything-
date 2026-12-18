@@ -1,81 +1,129 @@
-/* كل يوم معلومة — Service Worker | Design: Wail Elzain */
-const VERSION = "v1.1.0";
-const APP_CACHE = "daily-fact-app-" + VERSION;
-const RUNTIME = "daily-fact-runtime";
-const META = "daily-fact-meta";
-const APP_FILES = [
-  "./",
-  "./index.html",
-  "./facts.js",
-  "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
-  "./icons/badge-96.png",
-  "./icons/favicon-32.png"
-];
-
+/* كل يوم معلومة — Service Worker | Design: Wail Elzain — يعمل بدون إنترنت ومع الإنترنت */
 importScripts("./facts.js");
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(APP_CACHE).then((c) => c.addAll(APP_FILES)).then(() => self.skipWaiting()));
+/* ============ نواة العمل بدون إنترنت — Design Wail Elzain ============
+   مهم: كل تطبيقات walzainn-creator.github.io تتشارك نفس ذاكرة المتصفح،
+   لذلك هذا الملف يحذف ذاكرته القديمة فقط ولا يلمس ذاكرة أي تطبيق آخر. */
+const PREFIX = "daily-fact-";                 // بادئة خاصة بهذا التطبيق فقط
+const CACHE = "daily-fact-app-v1.2.0";                   // ملفات التطبيق (غيّر الرقم عند كل تحديث)
+const RT = "daily-fact-runtime";                         // المكتبات والخطوط الخارجية
+const KEEP = [CACHE, RT].concat(["daily-fact-meta"]);
+const CORE = ["./", "./index.html", "./facts.js", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./badge-96.png", "./favicon-32.png"];
+const EXTERNAL = ["https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap"];
+const STATIC_HOSTS = /^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com)$/;
+const NET_TIMEOUT = 3500;                  // إن كان الإنترنت ضعيفاً: افتح النسخة المحفوظة بعد 3.5 ثانية
+const NOTIFY_UPDATE = false;
+const abs = u => new URL(u, self.registration.scope).href;
+const INDEX = abs('./index.html'), ROOT = abs('./');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await Promise.all(CORE.map(async u => {
+      try {
+        const res = await fetch(new Request(u, { cache: 'reload' }));
+        if (res.ok) return c.put(u, res);
+      } catch (_) {}
+      const old = await caches.match(u, { ignoreSearch: true });   // احتفظ بالنسخة السابقة إن فشل التحميل
+      if (old) await c.put(u, old);
+    }));
+    const r = await caches.open(RT);
+    await Promise.all(EXTERNAL.map(async u => {
+      try {
+        if (await r.match(u)) return;
+        let res; try { res = await fetch(u, { mode: 'cors' }); } catch (_) { res = await fetch(u, { mode: 'no-cors' }); }
+        if (res && (res.ok || res.type === 'opaque')) await r.put(u, res);
+      } catch (_) {}
+    }));
+    await self.skipWaiting();
+  })());
 });
 
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith("daily-fact-app-") && k !== APP_CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k.startsWith(PREFIX) && !KEEP.includes(k)) await caches.delete(k);
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener("fetch", (e) => {
+const pageKey = url => (url.pathname.endsWith('/') ? INDEX : url.origin + url.pathname);
+
+async function cachedPage(url) {
+  const c = await caches.open(CACHE);
+  return (await c.match(pageKey(url), { ignoreSearch: true })) || (await c.match(INDEX)) || (await c.match(ROOT)) ||
+         (await caches.match(INDEX)) || null;
+}
+
+async function page(e, req, url) {
+  const hit = await cachedPage(url);
+  const net = (async () => {
+    let res = await fetch(url.href, { cache: 'no-cache', credentials: 'same-origin' });
+    if (res.redirected) res = await fetch(req);
+    if (res.ok && !res.redirected && (res.headers.get('content-type') || '').includes('text/html')) {
+      const c = await caches.open(CACHE);
+      if (NOTIFY_UPDATE && hit) {
+        const a = hit.headers.get('etag'), b = res.headers.get('etag');
+        if (a && b && a !== b) (await self.clients.matchAll()).forEach(x => x.postMessage('upd'));
+      }
+      await c.put(pageKey(url), res.clone());
+      if (pageKey(url) === INDEX) await c.put(ROOT, res.clone());
+    }
+    return res;
+  })();
+  if (!hit) return net.catch(() => new Response(
+    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><body dir="rtl" style="font-family:sans-serif;text-align:center;padding:40px">' +
+    '<h2>لا يوجد اتصال بالإنترنت</h2><p>افتح التطبيق مرة واحدة والإنترنت متصل ليُحفظ على جهازك، وبعدها يعمل بدون إنترنت.</p></body>',
+    { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+  e.waitUntil(net.catch(() => {}));
+  return Promise.race([net.then(r => (r.ok ? r : hit)).catch(() => hit), sleep(NET_TIMEOUT).then(() => hit)]);
+}
+
+async function local(e, req) {
+  const c = await caches.open(CACHE);
+  const hit = (await c.match(req)) || (await c.match(req, { ignoreSearch: true })) || (await caches.match(req, { ignoreSearch: true }));
+  const net = fetch(req).then(res => { if (res.ok) { const cp = res.clone(); c.put(req, cp).catch(() => {}); } return res; });
+  if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+  return net.catch(() => new Response('', { status: 504, statusText: 'Offline' }));
+}
+
+async function external(req) {
+  const c = await caches.open(RT);
+  const hit = await c.match(req);
+  if (hit) return hit;
+  try {
+    const res = await fetch(req);
+    if (res.ok || res.type === 'opaque') c.put(req, res.clone()).catch(() => {});
+    return res;
+  } catch (_) { return Response.error(); }
+}
+
+async function networkFirst(req, key) {          // للملفات التي يجب أن تكون أحدث نسخة دائماً
+  const c = await caches.open(CACHE);
+  try {
+    const res = await Promise.race([fetch(req, { cache: 'no-store' }), sleep(NET_TIMEOUT).then(() => { throw 0; })]);
+    if (res.ok) c.put(key || req, res.clone()).catch(() => {});
+    return res;
+  } catch (_) {
+    return (await c.match(key || req, { ignoreSearch: true })) || fetch(req);
+  }
+}
+
+self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== "GET") return;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
-
-  // عدّادات الزوار والإعجاب: من الشبكة فقط (الصفحة تحفظ آخر رقم بنفسها)
-  if (url.hostname.includes("abacus")) return;
-
-  // الخطوط: من التخزين أولاً
-  if (url.hostname.includes("fonts.googleapis.com") || url.hostname.includes("fonts.gstatic.com")) {
-    e.respondWith(
-      caches.open(RUNTIME).then(async (c) => {
-        const hit = await c.match(req);
-        if (hit) return hit;
-        try { const res = await fetch(req); c.put(req, res.clone()); return res; }
-        catch (err) { return new Response("", { status: 504 }); }
-      })
-    );
-    return;
-  }
-
-  if (url.origin !== location.origin) return;
-
-  // صفحات التطبيق: الشبكة أولاً ثم النسخة المحفوظة (يعمل بدون إنترنت)
-  if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req).then((res) => {
-        const copy = res.clone();
-        caches.open(APP_CACHE).then((c) => c.put("./index.html", copy));
-        return res;
-      }).catch(() => caches.match("./index.html").then((r) => r || caches.match("./")))
-    );
-    return;
-  }
-
-  // بقية الملفات: من المحفوظ فوراً مع تحديث في الخلفية
-  e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      const net = fetch(req).then((res) => {
-        if (res && res.ok) caches.open(APP_CACHE).then((c) => c.put(req, res.clone()));
-        return res;
-      }).catch(() => cached);
-      return cached || net;
-    })
-  );
+  if (!/^https?:$/.test(url.protocol)) return;
+  const sp = special(e, req, url);
+  if (sp === false) return;                 // يذهب للإنترنت مباشرة (بيانات حيّة)
+  if (sp) return e.respondWith(sp);
+  if (req.mode === 'navigate' && url.origin === location.origin) return e.respondWith(page(e, req, url));
+  if (url.origin === location.origin) return e.respondWith(local(e, req));
+  if (STATIC_HOSTS.test(url.hostname)) return e.respondWith(external(req));
+  // أي طلب خارجي آخر (سحابة، عدّادات، API) يذهب للإنترنت كما هو
 });
+
+function special(e, req, url) { return null; }
 
 /* ===== إعدادات الإشعار ===== */
 async function getMeta() {
@@ -102,8 +150,8 @@ async function showToday(force) {
   const cat = CATS[f[0]] || { e: "💡", n: "" };
   await self.registration.showNotification("💡 معلومة اليوم • " + cat.e + " " + cat.n, {
     body: f[1],
-    icon: "./icons/icon-192.png",
-    badge: "./icons/badge-96.png",
+    icon: "./icon-192.png",
+    badge: "./badge-96.png",
     tag: "daily-fact",
     renotify: true,
     dir: "rtl",
@@ -125,7 +173,7 @@ self.addEventListener("push", (e) => {
   try { data = e.data ? e.data.json() : null; } catch (err) {}
   if (data && data.title) {
     e.waitUntil(self.registration.showNotification(data.title, {
-      body: data.body || "", icon: "./icons/icon-192.png", badge: "./icons/badge-96.png", dir: "rtl", lang: "ar",
+      body: data.body || "", icon: "./icon-192.png", badge: "./badge-96.png", dir: "rtl", lang: "ar",
       data: { url: data.url || "./" }
     }));
   } else {
