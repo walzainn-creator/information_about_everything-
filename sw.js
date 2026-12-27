@@ -5,7 +5,7 @@ importScripts("./facts.js");
    مهم: كل تطبيقات walzainn-creator.github.io تتشارك نفس ذاكرة المتصفح،
    لذلك هذا الملف يحذف ذاكرته القديمة فقط ولا يلمس ذاكرة أي تطبيق آخر. */
 const PREFIX = "daily-fact-";                 // بادئة خاصة بهذا التطبيق فقط
-const CACHE = "daily-fact-app-v1.2.0";                   // ملفات التطبيق (غيّر الرقم عند كل تحديث)
+const CACHE = "daily-fact-app-v1.2.1";                   // ملفات التطبيق (غيّر الرقم عند كل تحديث)
 const RT = "daily-fact-runtime";                         // المكتبات والخطوط الخارجية
 const KEEP = [CACHE, RT].concat(["daily-fact-meta"]);
 const CORE = ["./", "./index.html", "./facts.js", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png", "./badge-96.png", "./favicon-32.png"];
